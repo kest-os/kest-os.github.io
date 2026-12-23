@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Kest is an open-source, general-purpose operating system written from scratch in Rust for x86-64.">
+<title>Kest</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<details>
+  <summary><img class="tally" src="pictures/stands.webp" width="185" height="237" alt="Tally, a small goat, half dark and half pale, standing on a line"></summary>
+  <span>meh</span>
+</details>
+<hr>
+
+<h1>Kest</h1>
+
+<p>Kest is an open-source, general-purpose operating system written from scratch in Rust for x86-64. Built on a capability-based microkernel, it aims to be an alternative to Linux on PCs, servers, and embedded systems. It is licensed under Apache 2.0 or MIT.
+
+<ul>
+  <li>Drivers, filesystems, and system services run as isolated user-space processes, and most can be restarted without a reboot.
+  <li>Processes have no access by default and can interact only with resources granted to them through capabilities.
+  <li>Memory and kernel objects are charged to resource budgets so that no single process can exhaust them.
+  <li>A user-space compatibility layer runs some unmodified static x86-64 Linux binaries.
+</ul>
+
+<p>Kest is experimental: there is no release, no desktop environment yet, and no security review. It is currently tested only in virtual machines.
+
+<ul>
+  <li><a href="https://github.com/kest-os/kest">Source code</a>
+  <li><a href="tally.html">Tally</a>
+</ul>

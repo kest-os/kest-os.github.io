@@ -1,0 +1,10 @@
+body { max-width: 38em; margin: 0 auto 6em; padding: 0 1em; font-size: 1.125em; line-height: 1.5 }
+img { max-width: 100%; height: auto }
+
+/* Tally stands on the lines */
+hr { margin: 0 }
+.tally { display: block; position: relative; margin: 2em 2em -2px auto }
+details { position: relative }
+details span { position: absolute; right: 230px; top: 5em }
+summary { list-style: none; width: fit-content; margin-left: auto; cursor: pointer }
+summary::-webkit-details-marker { display: none }
