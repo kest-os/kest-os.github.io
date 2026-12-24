@@ -1,35 +1,37 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Kest is an open-source, general-purpose operating system built on FreeBSD. Try the demo in QEMU to see how one project can fail while another keeps building.">
-<title>Kest — An operating system built on FreeBSD</title>
+<meta name="description" content="Kest is an open-source, general-purpose operating system built on FreeBSD. Try it in an offline virtual machine with QEMU.">
+<title>Kest</title>
 <link rel="canonical" href="https://kest-os.github.io/">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 
-<header>
-  <h1>Kest</h1>
-  <details class="mascot">
-    <summary aria-label="Say hello to Tally"><img src="pictures/stands.webp" width="185" height="237" alt="Tally, a small goat, half dark and half pale"></summary>
-    <span>meh</span>
-  </details>
-</header>
+<details>
+  <summary aria-label="Say hello to Tally"><img class="tally" src="pictures/stands.webp" width="185" height="237" alt="Tally, a small goat, half dark and half pale, standing on a line"></summary>
+  <span>meh</span>
+</details>
+<hr>
 
-<main>
-  <p class="intro">Kest is an open-source, general-purpose operating system built on FreeBSD.</p>
+<h1>Kest</h1>
 
-  <p>Each project gets its own working copy on ZFS. Builds run in FreeBSD jails with <a href="https://github.com/kest-os/kest/blob/main/tools/kest/README.md#what-can-a-project-do">resource limits</a>. You can stop one build, see which files changed and reset the project while another build keeps running.</p>
+<p>Kest is an open-source, general-purpose operating system built on FreeBSD. Our next goal is for a coding agent to fix a failing test and return a patch while you work on another project.
 
-  <p>Our next goal is to have a coding agent fix a failing test within those limits and return a patch for you to review.</p>
+<ul>
+  <li>Projects can start from the same code. Each gets its own working copy on ZFS.
+  <li>Commands run in FreeBSD jails with limits on processes and virtual memory. Each project has a disk quota.
+  <li>You can stop a build and its child processes, see which files changed and reset the project while another build keeps running.
+  <li>Kest includes a C compiler. The development image adds Git, Rust and Cargo.
+</ul>
 
-  <h2>Try Kest in QEMU</h2>
+<p>Kest is experimental. It boots to a shell in an offline virtual machine. Use trusted code and disposable data. Changes disappear on shutdown.
 
-  <p>Kest is experimental. It boots to a shell in an offline virtual machine. Use trusted code and disposable data. Changes disappear on shutdown.</p>
-
-  <details class="guide">
-    <summary>Run the demo on Linux</summary>
+<ul>
+  <li><a href="https://github.com/kest-os/kest">Source code</a>
+  <li><details class="guide">
+    <summary>Try Kest in QEMU</summary>
     <p>Start on x86-64 Linux with the <a href="https://github.com/kest-os/kest#quick-start">required tools</a>, 4 GiB of memory for the guest and about 15 GiB of free disk space. The first build downloads about 840 MiB.</p>
     <pre><code>git clone --depth 1 https://github.com/<wbr>kest-os/kest.git
 cd kest
@@ -38,12 +40,7 @@ cd kest
 ./kest run</code></pre>
     <p>Log in as <code>root</code> with no password and run <code>kest demo</code>. One project breaks its copy of <code>echo.c</code>. The other compiles its own copy and prints <samp>hello from Kest</samp>.</p>
     <p>Run <code>poweroff</code> to exit.</p>
+    <p><a href="https://github.com/kest-os/kest/blob/main/tools/kest/README.md">Build guide</a> · <a href="https://github.com/kest-os/kest/blob/main/CONTRIBUTING.md">Contribute</a></p>
   </details>
-</main>
-
-<footer class="links">
-  <a href="https://github.com/kest-os/kest">Source code</a>
-  <a href="https://github.com/kest-os/kest/blob/main/tools/kest/README.md">Build guide</a>
-  <a href="https://github.com/kest-os/kest/blob/main/CONTRIBUTING.md">Contribute</a>
-  <a href="tally.html">Meet Tally</a>
-</footer>
+  <li><a href="tally.html">Tally</a>
+</ul>
