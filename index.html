@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width">
 <meta name="color-scheme" content="light dark">
 <title>Kest</title>
+<meta name="description" content="Kest is a clean, fast and beautiful operating system.">
 <link rel="canonical" href="https://kest-os.github.io/">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
@@ -16,25 +17,32 @@
 
 <h1>Kest</h1>
 
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+<p><strong>Kest is a clean, fast and beautiful operating system.</strong> The kernel, the desktop and the settings are made as one system, so everything fits together and nothing is there without a reason. It runs programs made for FreeBSD 15.
+
+<picture>
+  <source srcset="pictures/desktop-dark.webp" media="(prefers-color-scheme: dark)">
+  <img class="screen" src="pictures/desktop.webp" width="1600" height="1000" alt="The desktop of Kest: a browser with a picture of Tally beside a terminal with the settings">
+</picture>
+
+<p>It is early. What works today:
 
 <ul>
-  <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-  <li>Nisi ut aliquip ex ea commodo consequat.
-  <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-  <li>Excepteur sint occaecat cupidatat non proident.
+  <li>A desktop with a browser, a terminal and sound, in a window on Linux.
+  <li>One file for all settings. A change of the look or the keys shows at once.
+  <li>Programs from the packages of FreeBSD. They and your files stay when Kest is updated.
 </ul>
 
-<p>Sunt in culpa qui officia deserunt mollit anim id est laborum.
+<p>The desktop does not run on a computer of its own yet, no graphics card helps it, and we have not compared its speed with other systems.
 
 <ul>
-  <li><a href="https://github.com/kest-os">GitHub</a>
+  <li><a href="https://github.com/kest-os/kest">Code</a>
   <li><details class="guide">
-    <summary>Dolor sit amet</summary>
-    <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    <pre><code>Lorem ipsum
-Dolor sit amet
-Consectetur adipiscing elit</code></pre>
+    <summary>Try it</summary>
+    <p>You need a 64-bit PC with Linux, about 12 GB of free disk space and <a href="https://github.com/kest-os/kest#try-it">a few packages</a>. The first build downloads the rest.</p>
+    <pre><code>git clone https://github.com/kest-os/kest
+cd kest
+./kest run</code></pre>
   </details>
+  <li><a href="https://github.com/kest-os/kest/blob/main/ROADMAP.md">What comes next</a>
   <li><a href="tally.html">Tally</a>
 </ul>

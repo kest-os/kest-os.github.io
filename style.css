@@ -11,3 +11,6 @@ summary::-webkit-details-marker { display: none }
 
 .guide summary { margin-left: 0; color: LinkText; text-decoration: underline }
 .guide pre { white-space: pre-wrap; overflow-wrap: anywhere }
+
+.screen { display: block; margin-block: 1.5em; border-radius: 8px }
+@media (min-width: 72em) { .screen { max-width: 66em; margin-left: -14em } }
