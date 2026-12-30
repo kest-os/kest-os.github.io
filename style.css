@@ -3,9 +3,9 @@ img { max-width: 100%; height: auto }
 
 /* Tally stands on the lines */
 hr { margin: 0 }
-.tally { display: block; position: relative; margin: 2em 2em -2px auto }
+.tally { display: block; position: relative; margin: 1.5em 2em -2px auto }
 details { position: relative }
-details span { position: absolute; right: 230px; top: 5em }
+details span { position: absolute; right: 165px; top: 3.2em }
 summary { list-style: none; width: fit-content; margin-left: auto; cursor: pointer }
 summary::-webkit-details-marker { display: none }
 
