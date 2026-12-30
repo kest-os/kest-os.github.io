@@ -16,25 +16,28 @@
 
 <h1>Kest</h1>
 
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+<p>Kest is an operating system written from scratch in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, X11, GTK, and the usual pile of shell scripts with one small codebase you can actually read.
 
 <ul>
-  <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-  <li>Nisi ut aliquip ex ea commodo consequat.
-  <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-  <li>Excepteur sint occaecat cupidatat non proident.
+  <li>17 Rust crates, zero third-party dependencies, and about 40,000 lines of code behind one platform layer (<code>kest-pal</code>).
+  <li>A custom Wayland compositor, renderer, shell, and terminal in one process. Changing a theme or setting takes effect on the next frame, with no restarts.
+  <li>A read-only A/B base image (EROFS) that rolls back automatically if an update fails to boot, a persistent <code>/data</code> partition, and sandboxed Linux apps.
+  <li>Cold-boots to desktop in under 100 ms in KVM (about 530 ms from UEFI) from a 20 MiB compressed base image.
 </ul>
 
-<p>Sunt in culpa qui officia deserunt mollit anim id est laborum.
+<p>Kest is in active development. It currently targets <code>x86_64</code> KVM and the Dell Latitude 5420.
 
 <ul>
-  <li><a href="https://github.com/kest-os">GitHub</a>
+  <li><a href="https://github.com/kest-os/kest">GitHub</a>
+  <li><a href="https://github.com/kest-os/kest/blob/main/ARCHITECTURE.md">Architecture</a>
+  <li><a href="https://github.com/kest-os/kest/blob/main/ROADMAP.md">Roadmap</a>
   <li><details class="guide">
-    <summary>Dolor sit amet</summary>
-    <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-    <pre><code>Lorem ipsum
-Dolor sit amet
-Consectetur adipiscing elit</code></pre>
+    <summary>Try it in KVM</summary>
+    <p>On an <code>x86_64</code> Linux machine with Rust, Python 3.11+, and <code>/dev/kvm</code>:</p>
+    <pre><code>git clone https://github.com/kest-os/kest
+cd kest
+./kest check &amp;&amp; ./kest sim
+./kest run</code></pre>
   </details>
   <li><a href="tally.html">Tally</a>
 </ul>
