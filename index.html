@@ -25,13 +25,13 @@
   <li><strong>Fast and reproducible:</strong> cold-boots in ~115 ms in KVM (~540 ms from OVMF UEFI) using ~27 MB guest RAM, packed into a byte-for-byte reproducible 29 MiB release archive.
 </ul>
 
-<p><strong>Kest Core 0.1.0 is out</strong> for <code>x86_64</code> Linux/KVM (booting ~17× faster and using ~5.5× less RAM than a minimal Ubuntu 24.04 LTS VM, plus an OVMF-verified UEFI GPT disk installer). <strong>Core stays standalone and decoupled</strong> — run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc). Next up: online signed packages (<code>0.1.1</code>), atomic A/B self-updates (<code>0.1.2</code>), and <strong>Kest Desktop 0.2.0</strong> — our opinionated flagship edition built on <strong>Niri</strong> (Rust scrollable-tiling Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) + Kest's unified <code>kest-state</code> design system and layer-shell chrome on bare-metal Dell Latitude 5420.
+<p><strong>Kest Core 0.1.0 is out</strong> for <code>x86_64</code> Linux/KVM (booting ~17× faster and using ~5.5× less RAM than a minimal Ubuntu 24.04 LTS VM, plus an OVMF-verified UEFI GPT disk installer). <strong>Core stays standalone and decoupled</strong> — run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc), while our flagship <strong>Kest Desktop</strong> edition layers <strong>Niri</strong> (Rust scrollable-tiling Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) + Kest's unified <code>kest-state</code> design system and layer-shell chrome cleanly on top.
 
 <ul>
   <li><a href="https://github.com/kest-os/kest/releases/tag/v0.1.0">Download Kest Core 0.1.0</a>
   <li><a href="https://github.com/kest-os/kest">GitHub</a>
   <li><a href="https://github.com/kest-os/kest/blob/main/ARCHITECTURE.md">Architecture</a>
-  <li><a href="https://github.com/kest-os/kest/blob/main/ROADMAP.md">Roadmap</a>
+  <li><a href="https://github.com/kest-os/kest/milestones">Milestones</a>
   <li><details class="guide">
     <summary>Try Kest 0.1 in KVM</summary>
     <p>On an <code>x86_64</code> Linux host with <code>/dev/kvm</code>, QEMU, and Python 3.9+:</p>
