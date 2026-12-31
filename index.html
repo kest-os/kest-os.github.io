@@ -16,16 +16,16 @@
 
 <h1>Kest</h1>
 
-<p>Kest is a clean, fast, modern operating system built from first principles in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, and layers of shell glue with one small, auditable core codebase.
+<p>Kest is an operating system written from scratch in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, and layers of shell glue with one small codebase you can actually read.
 
 <ul>
-  <li><strong>10 zero-dependency Rust core crates</strong> (~20,000 lines of code) behind one narrow platform boundary (<code>kest-pal</code>) — the only crate allowed <code>unsafe</code>, raw syscalls, or libc FFI.
-  <li><strong>Pure-Rust BPF <code>sched_ext</code> scheduler (<code>kest_scx</code>)</strong>, PID 1 supervisor with unprivileged control IPC, transactional <code>kest-state</code> store, pure-Rust DHCPv4 networking, and Landlock/seccomp capability sandboxing.
-  <li><strong>Immutable read-only EROFS <code>/system</code></strong> with atomic A/B rollback, persistent <code>/data</code>, content-addressed tool profiles with instant rollback, and a crash-safe UEFI GPT installer.
-  <li><strong>Fast and reproducible:</strong> cold-boots in ~115 ms in KVM (~540 ms from OVMF UEFI) using ~27 MB guest RAM, packed into a byte-for-byte reproducible 29 MiB release archive.
+  <li>10 zero-dependency Rust crates (~20,000 lines of code) behind one narrow platform layer (<code>kest-pal</code>), the only crate allowed <code>unsafe</code>, raw syscalls, or libc FFI.
+  <li>A pure-Rust BPF <code>sched_ext</code> scheduler (<code>kest_scx</code>), PID 1 supervisor with unprivileged control IPC, transactional <code>kest-state</code> store, pure-Rust DHCPv4 networking, and Landlock/seccomp sandboxing.
+  <li>A read-only EROFS <code>/system</code> with atomic A/B rollback, persistent <code>/data</code>, content-addressed tool profiles with instant rollback, and a crash-safe UEFI GPT installer.
+  <li>Cold-boots in ~115 ms in KVM (~540 ms from OVMF UEFI) using ~27 MB guest RAM (17x faster and 5.5x less RAM than a minimal Ubuntu 24.04 LTS VM), packaged as a byte-for-byte reproducible 29 MiB release archive.
 </ul>
 
-<p><strong>Kest Core 0.1.0 is out</strong> for <code>x86_64</code> Linux/KVM (booting ~17× faster and using ~5.5× less RAM than a minimal Ubuntu 24.04 LTS VM, plus an OVMF-verified UEFI GPT disk installer). <strong>Core stays standalone and decoupled</strong> — run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc), while our flagship <strong>Kest Desktop</strong> edition layers <strong>Niri</strong> (Rust scrollable-tiling Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) + Kest's unified <code>kest-state</code> design system and layer-shell chrome cleanly on top.
+<p>Kest Core 0.1.0 is out for <code>x86_64</code> Linux/KVM. Core stays standalone and decoupled: run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc). Our flagship Kest Desktop edition layers Niri (scrollable-tiling Rust Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) and Kest's unified <code>kest-state</code> design system and layer-shell chrome cleanly on top.
 
 <ul>
   <li><a href="https://github.com/kest-os/kest/releases/tag/v0.1.0">Download Kest Core 0.1.0</a>
