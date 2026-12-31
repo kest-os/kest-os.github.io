@@ -16,28 +16,30 @@
 
 <h1>Kest</h1>
 
-<p>Kest is an operating system written from scratch in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, X11, GTK, and the usual pile of shell scripts with one small codebase you can actually read.
+<p>Kest is a clean, fast, modern operating system built from first principles in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, and layers of shell glue with one small, auditable core codebase.
 
 <ul>
-  <li>17 Rust crates, zero third-party dependencies, and about 40,000 lines of code behind one platform layer (<code>kest-pal</code>).
-  <li>A custom Wayland compositor, renderer, shell, and terminal in one process. Changing a theme or setting takes effect on the next frame, with no restarts.
-  <li>A read-only A/B base image (EROFS) that rolls back automatically if an update fails to boot, a persistent <code>/data</code> partition, and sandboxed Linux apps.
-  <li>Cold-boots to desktop in under 100 ms in KVM (about 530 ms from UEFI) from a 20 MiB compressed base image.
+  <li><strong>10 zero-dependency Rust core crates</strong> (~20,000 lines of code) behind one narrow platform boundary (<code>kest-pal</code>) — the only crate allowed <code>unsafe</code>, raw syscalls, or libc FFI.
+  <li><strong>Pure-Rust BPF <code>sched_ext</code> scheduler (<code>kest_scx</code>)</strong>, PID 1 supervisor with unprivileged control IPC, transactional <code>kest-state</code> store, pure-Rust DHCPv4 networking, and Landlock/seccomp capability sandboxing.
+  <li><strong>Immutable read-only EROFS <code>/system</code></strong> with atomic A/B rollback, persistent <code>/data</code>, content-addressed tool profiles with instant rollback, and a crash-safe UEFI GPT installer.
+  <li><strong>Fast and reproducible:</strong> cold-boots in ~115 ms in KVM (~540 ms from OVMF UEFI) using ~27 MB guest RAM, packed into a byte-for-byte reproducible 29 MiB release archive.
 </ul>
 
-<p>Kest is in active development. It currently targets <code>x86_64</code> KVM and the Dell Latitude 5420.
+<p><strong>Kest Core 0.1.0 is out</strong> for <code>x86_64</code> Linux/KVM (booting ~17× faster and using ~5.5× less RAM than a minimal Ubuntu 24.04 LTS VM, plus an OVMF-verified UEFI GPT disk installer). <strong>Core stays standalone and decoupled</strong> — run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc). Next up: online signed packages (<code>0.1.1</code>), atomic A/B self-updates (<code>0.1.2</code>), and <strong>Kest Desktop 0.2.0</strong> — our opinionated flagship edition built on <strong>Niri</strong> (Rust scrollable-tiling Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) + Kest's unified <code>kest-state</code> design system and layer-shell chrome on bare-metal Dell Latitude 5420.
 
 <ul>
+  <li><a href="https://github.com/kest-os/kest/releases/tag/v0.1.0">Download Kest Core 0.1.0</a>
   <li><a href="https://github.com/kest-os/kest">GitHub</a>
   <li><a href="https://github.com/kest-os/kest/blob/main/ARCHITECTURE.md">Architecture</a>
   <li><a href="https://github.com/kest-os/kest/blob/main/ROADMAP.md">Roadmap</a>
   <li><details class="guide">
-    <summary>Try it in KVM</summary>
-    <p>On an <code>x86_64</code> Linux machine with Rust, Python 3.11+, and <code>/dev/kvm</code>:</p>
-    <pre><code>git clone https://github.com/kest-os/kest
-cd kest
-./kest check &amp;&amp; ./kest sim
-./kest run</code></pre>
+    <summary>Try Kest 0.1 in KVM</summary>
+    <p>On an <code>x86_64</code> Linux host with <code>/dev/kvm</code>, QEMU, and Python 3.9+:</p>
+    <pre><code>curl -fsSLO https://github.com/kest-os/kest/releases/download/v0.1.0/kest-core-0.1.0-x86_64.tar.gz
+curl -fsSLO https://github.com/kest-os/kest/releases/download/v0.1.0/kest-core-0.1.0-x86_64.tar.gz.sha256
+sha256sum -c kest-core-0.1.0-x86_64.tar.gz.sha256
+tar xzf kest-core-0.1.0-x86_64.tar.gz &amp;&amp; cd kest-core-0.1.0-x86_64
+./kest</code></pre>
   </details>
   <li><a href="tally.html">Tally</a>
 </ul>
