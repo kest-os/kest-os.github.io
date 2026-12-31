@@ -16,7 +16,7 @@
 
 <h1>Kest</h1>
 
-<p>Kest is an indestructible, ultra-fast developer laptop operating system written from scratch in Rust on top of a minimal Linux kernel. It replaces systemd, D-Bus, and layers of shell glue with one small codebase you can actually read.
+<p>Kest is a minimal, immutable <code>x86_64</code> operating system built in zero-dependency Rust on top of a pinned Linux kernel. It boots in milliseconds, rolls back cleanly on failure, and replaces systemd, D-Bus, and shell glue with one small codebase you can actually read.
 
 <ul>
   <li>10 zero-dependency Rust crates (~20,000 lines of code) behind one narrow platform layer (<code>kest-pal</code>), the only crate allowed <code>unsafe</code>, raw syscalls, or libc FFI.
@@ -25,7 +25,7 @@
   <li>Cold-boots in ~115 ms in KVM (~540 ms from OVMF UEFI) using ~27 MB guest RAM (17x faster and 5.5x less RAM than a minimal Ubuntu 24.04 LTS VM), packaged as a byte-for-byte reproducible 29 MiB release archive.
 </ul>
 
-<p>Kest Core 0.1.0 is out for <code>x86_64</code> Linux/KVM. Core stays standalone and decoupled: run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc). Our flagship Kest Desktop edition layers Niri (scrollable-tiling Rust Wayland compositor with Overview, blur, and <code>$NIRI_SOCKET</code> IPC) and Kest's unified <code>kest-state</code> design system and layer-shell chrome cleanly on top.
+<p>Kest Core 0.1.0 is out for <code>x86_64</code> Linux/KVM. Core stays standalone: run it headless or with any zero-systemd Wayland compositor (Niri, Sway, Hyprland, labwc). The upcoming Kest Desktop edition layers Niri, Mesa/Vulkan, and Kest's <code>kest-state</code> chrome on top.
 
 <ul>
   <li><a href="https://github.com/kest-os/kest/releases/tag/v0.1.0">Download Kest Core 0.1.0</a>
